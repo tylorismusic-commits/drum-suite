@@ -278,8 +278,14 @@ endif()
 if(TARGET drum_suite_bundle)
   add_dependencies(drum_embedded_test drum_suite_bundle)
 endif()
+if(APPLE)
+  set(DRUM_CLAP_TEST_PATH
+      "${CMAKE_BINARY_DIR}/clap/DrumSuite.clap/Contents/MacOS/DrumSuite")
+else()
+  set(DRUM_CLAP_TEST_PATH "${CMAKE_BINARY_DIR}/clap/DrumSuite.clap")
+endif()
 add_test(NAME drum_embedded
-  COMMAND drum_embedded_test "${CMAKE_BINARY_DIR}/clap/DrumSuite.clap")
+  COMMAND drum_embedded_test "${DRUM_CLAP_TEST_PATH}")
 
 add_executable(drum_geometry_test test/test_geometry.cpp)
 target_include_directories(drum_geometry_test PRIVATE "${CMAKE_SOURCE_DIR}/src")
