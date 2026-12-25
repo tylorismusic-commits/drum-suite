@@ -469,6 +469,8 @@ public:
     transientDb.store(0.0f);
     clipActive.store(false);
     sampleVoices.store(0);
+    sampleZone.store(-1);
+    sampleZoneCount.store(0);
     sampleActive.store(false);
     sampleRate.store(48000.0f);
     limitGrDb.store(0.0f);

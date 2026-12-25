@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.9.2-alpha.1 — 2026-12-25
+
+- Added the REAPER embedded TCP/MCP mixer-strip UI (CLAP `cockos.reaper_embedui`
+  extension): all 65 parameters in signal order, direct-choice pills for the
+  drum profile, compressor/drive models, clip shape, oversampling and sample
+  trigger, per-drum accents and recommended guide arcs, output L/R and
+  compressor/limiter GR meters, sample/zone status readout, wheel scrolling,
+  and double-click to open the floating full editor.
+- Initialize `Shared::sampleZone`/`sampleZoneCount` so the embedded status
+  readout never observes an indeterminate zone.
+
 ## 0.9.0-alpha.12 — 2026-11-20
 
 - Fix a stray hairline across the page-tab row.  `text()` ends with

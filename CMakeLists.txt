@@ -265,6 +265,22 @@ target_link_libraries(drum_panel_test PRIVATE PkgConfig::CAIRO PkgConfig::FREETY
 target_compile_features(drum_panel_test PRIVATE cxx_std_20)
 add_test(NAME drum_panel COMMAND drum_panel_test)
 
+add_executable(drum_embedded_test test/test_embedded.cpp)
+target_include_directories(drum_embedded_test PRIVATE
+  "${CMAKE_SOURCE_DIR}/src"
+  "${CMAKE_SOURCE_DIR}/third_party/clap/include")
+target_link_libraries(drum_embedded_test PRIVATE
+  PkgConfig::CAIRO PkgConfig::FREETYPE ${CMAKE_DL_LIBS})
+target_compile_features(drum_embedded_test PRIVATE cxx_std_20)
+if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+  target_compile_options(drum_embedded_test PRIVATE -Wall -Wextra)
+endif()
+if(TARGET drum_suite_bundle)
+  add_dependencies(drum_embedded_test drum_suite_bundle)
+endif()
+add_test(NAME drum_embedded
+  COMMAND drum_embedded_test "${CMAKE_BINARY_DIR}/clap/DrumSuite.clap")
+
 add_executable(drum_geometry_test test/test_geometry.cpp)
 target_include_directories(drum_geometry_test PRIVATE "${CMAKE_SOURCE_DIR}/src")
 target_link_libraries(drum_geometry_test PRIVATE PkgConfig::CAIRO)

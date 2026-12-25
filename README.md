@@ -1,12 +1,12 @@
 # Drum Suite
 
-**Version 0.9.0-alpha.12 — Linux x86_64** · GPL-3.0-or-later
+**Version 0.9.2-alpha.1 — Linux x86_64** · GPL-3.0-or-later
 
 > **Public alpha.** The full seven-page chain is usable, but factory presets
 > and final tuning are planned after feedback. Expect parameter/preset changes;
 > use it on copies of important sessions.
 >
-> [Download v0.9.0-alpha.4](https://github.com/tylorismusic-commits/drum-suite/releases/tag/v0.9.0-alpha.11)
+> [Download v0.9.2-alpha.1](https://github.com/tylorismusic-commits/drum-suite/releases/tag/v0.9.2-alpha.1)
 
 A drum channel strip in the Suite visual language. The whole chain is now
 working: **Bleed Out → Sample → EQ → Comp → Drive → Clip → Limit**.
@@ -20,6 +20,10 @@ The chain is fixed, left to right:
 ```text
 Input → BLEED OUT → SAMPLE → EQ → COMP → DRIVE → CLIP → LIMIT → Output
 ```
+
+- **REAPER embedded UI** — optional TCP/MCP mixer-strip view showing the whole
+  signal chain in one tall, scrollable strip with live meters; double-click the
+  strip to open the full editor window.
 
 | Page | Status |
 |---|---|
@@ -221,6 +225,26 @@ The final safety stage is a lookahead limiter:
 - The whole chain reports 282 samples at 48 kHz (gate + clipper + limiter).
 
 ![Drum Suite — Limit](docs/limit.png)
+
+## REAPER embedded mixer UI
+
+In REAPER, right-click Drum Suite in the FX list (or its title bar) and choose
+**Show embedded UI in MCP** to place a vertical channel strip inline in the
+mixer, or **Show embedded UI in TCP** for the track panel.  The strip requests
+a tall slot and fills whatever height REAPER makes available.  At normal
+mixer-strip width it uses a single-column list with knobs, labels and live
+values, plus a right-hand scrollbar; wider embedded areas (140 px+) switch to
+the compact 3-column grid with labels below the knobs.  All sections are
+stacked in signal order: DRUM PROFILE (eight direct-choice drum buttons),
+INPUT/GLOBAL, BLEED OUT, SAMPLE, EQ, COMP, DRIVE, CLIP, LIMIT and OUTPUT.
+Direct-choice pills select the drum profile, compressor/drive models, clip
+shape, oversampling and sample trigger; selecting a drum also applies that
+drum's recommended defaults, and the strip accent follows the selected drum.
+The bottom OUTPUT section carries the output fader, L/R output level bars,
+compressor GR and limiter GR, with gate/ghost/clip status LEDs and read-only
+sample/zone status text.  Drag knobs/faders, wheel to scroll in list mode (or
+over empty/scrollbar areas in grid mode) and to nudge knobs in grid mode.
+Double-click the strip anywhere to open the full editor in a floating window.
 
 ## Per-drum recommended settings
 
