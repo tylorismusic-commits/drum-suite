@@ -42,7 +42,9 @@ set(LV2_DIR "${CMAKE_INSTALL_PREFIX}/${CMAKE_INSTALL_LIBDIR}/lv2"
 
 find_package(PkgConfig REQUIRED)
 find_package(Threads REQUIRED)
-pkg_check_modules(LV2 REQUIRED IMPORTED_TARGET lv2)
+if(NOT APPLE)
+  pkg_check_modules(LV2 REQUIRED IMPORTED_TARGET lv2)
+endif()
 pkg_check_modules(CAIRO REQUIRED IMPORTED_TARGET cairo)
 pkg_check_modules(FREETYPE REQUIRED IMPORTED_TARGET freetype2)
 # The editor hosts are X11 today.  macOS builds the portable subset (DSP,
@@ -316,7 +318,9 @@ add_test(NAME drum_ttl
 
 # ---------------------------------------------------------------------------
 # LV2 build: same DSP and panel as the CLAP, exposed as an LV2 plugin + X11 UI.
+# Linux only; macOS ships CLAP, VST3 and AU.
 # ---------------------------------------------------------------------------
+if(NOT APPLE)
 pkg_check_modules(LILV QUIET IMPORTED_TARGET lilv-0)
 
 set(LV2_BUNDLE_DIR "${CMAKE_BINARY_DIR}/lv2/drum-suite.lv2")
@@ -379,4 +383,4 @@ install(FILES
   assets/fonts/Jost-ExtraBold.ttf
   assets/fonts/OFL.txt
   DESTINATION "${LV2_DIR}/drum-suite.lv2")
-
+endif()  # NOT APPLE
